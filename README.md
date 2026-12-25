@@ -10,5 +10,17 @@ This document contains the specification for a Local Web Application. A Local We
 
 ## LAWA Manifest
 
+The LAWA Manifest includes a file containing a JSON object. A JSON object contains both mandatory and optional fields. For proper operation, a LAWA Manifest file must be present in LAWA application root directory, with all mandatory fields filled in. File must have name `webapp.json`. Manifest have follow required fields:
+* `identifier` (string) must contains global unique identifier. Recommend using company domain plus application name (e.g. mycompany.com.myapplicationname) or other global identifier like GUID.
+* `title` (object{"": string}) a JSON object where each key must be a language code—either as a pair (e.g., `zh-cn`) or as a single identifier (e.g., `en`). Each key must correspond to a specific language code, and the associated value must contain the translation of the application name for that language. If the appropriate language is not installed on the user's computer, the first translation option from this list will be used.
+* `description` (object{"": string}) a JSON object where each key must be a language code—either as a pair (e.g., `zh-cn`) or as a single identifier (e.g., `en`). Each key must correspond to a specific language code, and the associated value must contain the translation of the application description for that language. If the appropriate language is not installed on the user's computer, the first translation option from this list will be used.
+* `version` (string) contains the application version in the form of at least 3 numbers.
+* `manifestUrl` (string) contains a URL from which these manifests can be downloaded. These URLs are used to check for the availability of a new version of the application.
+* `startupPage` (string) contains the filename of the HTML page that will be opened after the application is launched.
+* `appIcon` (string) contains embedded application icon encoded in base64. Must contains header before encoded data with define image format (like `data:image/svg+xml;base64,`).
+* `downloadUrls` (array[{type: string, url: string},...]) A list of sources from which the application will be downloaded. `type` parameter can take the following values: `zip`, `file`. The `url` parameter represents the URL from which the file will be downloaded.
+* `factors` (array[string,...]) list of factors which application support. Values can be: `mobile`, `tablet`, `notebook`, `desktop`, `tv`. Once the application has been launched, it is possible to determine the specific factor under which it is running via [JavaScript Application API](#lawa-javascript-application-api).
+* `developers` (array[string,...]) a list of developers' names.
+
 ## LAWA JavaScript Application API
 JavaScript Application API (or short AppApi) it declared 
