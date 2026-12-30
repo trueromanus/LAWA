@@ -1,4 +1,4 @@
-# Local Web Application Specification
+# Local Web Application Specification for version 1.0
 ## Overview
 This document contains the specification for a Local Web Application. A Local Web Application is a mechanism that allows any web application to run on a local machine and access certain local system capabilities (as example such as the file system etc) that are otherwise inaccessible through a standard web browser. This document serves as a guide for those wishing to build their own web application, explaining how your application can access an API to utilize various features of the local machine.
 
@@ -24,3 +24,8 @@ The LAWA Manifest includes a file containing a JSON object. A JSON object contai
 
 ## LAWA JavaScript Application API
 JavaScript Application API (or short AppApi) it declared 
+### Platform APIs
+**getApiVersion() = string** a method for obtaining a supported version of the LAWA JavaScript Application API in string format. Example result: '1.0'.  
+**isSupportApi(string api) = Promise(boolean)** a method for checking whether a particular LAWA JavaScript Application API is supported or not. Parameter **api** can be one from possible values: filesystem, share, keyvalue, webmail, identity. Example: const isFileSystemSupported = await isSupportApi('filesystem'). isFileSystemSupported will be equal `true` if file system supported by `LAWA Host Application` or on current user account.  
+**getMachineInfo(string detail) = string || number** a method for obtaining details on the user's machine. Parameter **detail** can be one from possible values: cpu, cpufrequency, memory, os, bitness, processorscount, video, videomemory, osversion.
+
